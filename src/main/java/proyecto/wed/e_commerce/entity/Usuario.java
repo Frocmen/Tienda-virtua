@@ -46,7 +46,6 @@ public class Usuario {
     }
 
 
-
     public Long getIdUsuario() {
         return idUsuario;
     }
