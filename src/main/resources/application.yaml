@@ -1,3 +1,8 @@
+server:
+  port: 8082
+  servlet:
+    context-path: /ecommerce
+
 spring:
   application:
     name: e-commerce
@@ -16,16 +21,17 @@ spring:
         dialect: org.hibernate.dialect.OracleDialect
         format_sql: true
 
-  server:
-    servlet:
-      context-path: /e-commerce
-    port: 8082
+tienda:
+  upload:
+    dir: images
+  seed:
+    # Crea categorías, productos y cuentas demo solo si las tablas están vacías.
+    demo-data: ${TIENDA_SEED:true}
+    admin-email: ${TIENDA_ADMIN_EMAIL:admin@nova.pe}
+    admin-password: ${TIENDA_ADMIN_PASSWORD:admin123}
 
-  storage:
-    location: "images"
-
-  security:
-    jwt:
-      secret-key: a2FzbW90aGVvcmVtYW5kcm9tZWRhZ2FsYWN0aWNhcHB1bHNlY3JldGtleQ==
-      expiration-time: 120000
-
+security:
+  jwt:
+    # En producción se sobreescribe con SECURITY_JWT_SECRET_KEY (Base64).
+    secret-key: ${SECURITY_JWT_SECRET_KEY:zNSGyyF/rbrUuWKEzgmBUJMTkxAyVoVmYNU0dURSOpLizlNfKpFjMLJIpYYS+E5I}
+    expiration-time: 28800000
