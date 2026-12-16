@@ -9,6 +9,12 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
+import proyecto.wed.e_commerce.entity.Categoria;
+import proyecto.wed.e_commerce.entity.Producto;
+import proyecto.wed.e_commerce.entity.Usuario;
+import proyecto.wed.e_commerce.repository.CategoriaRepository;
+import proyecto.wed.e_commerce.repository.ProductoRepository;
+import proyecto.wed.e_commerce.repository.UsuarioRepository;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -17,8 +23,6 @@ import java.util.Map;
 @Component
 @ConditionalOnProperty(prefix = "tienda.seed", name = "demo-data", havingValue = "true", matchIfMissing = true)
 public class DemoDataInitializer implements ApplicationRunner {
-    private static final Logger log = LoggerFactory.getLogger(DemoDataInitializer.class);
-    private static final String FOTOS = "?auto=format&fit=crop&w=600&q=80";
 
     private static final Logger log = LoggerFactory.getLogger(DemoDataInitializer.class);
     private static final String FOTOS = "?auto=format&fit=crop&w=600&q=80";
@@ -139,7 +143,7 @@ public class DemoDataInitializer implements ApplicationRunner {
         int cambiados = 0;
         for (Producto producto : productoRepository.findAll()) {
             String imagen = IMAGENES.get(producto.getNombre());
-            boolean f   otoAleatoria = producto.getImagenUrl() == null
+            boolean fotoAleatoria = producto.getImagenUrl() == null
                     || producto.getImagenUrl().contains("picsum.photos");
             if (imagen != null && fotoAleatoria) {
                 producto.setImagenUrl(imagen);

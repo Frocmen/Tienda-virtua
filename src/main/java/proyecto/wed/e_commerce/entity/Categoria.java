@@ -3,7 +3,7 @@ package proyecto.wed.e_commerce.entity;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name="CATEGORIA")
+@Table(name = "CATEGORIA")
 public class Categoria {
 
     @Id
@@ -24,14 +24,14 @@ public class Categoria {
     private String icono;
 
     @Column(name = "ORDEN", nullable = false)
-    private Integer orden =0;
+    private Integer orden = 0;
 
-    @Column(name = "ACTIVO",nullable = false)
-    private Integer activa =1;
+    @Column(name = "ACTIVO", nullable = false)
+    private Integer activo = 1;
 
     public Categoria() {
-
     }
+
 
     public Long getIdCategoria() {
         return idCategoria;
@@ -81,11 +81,11 @@ public class Categoria {
         this.orden = orden;
     }
 
-    public Integer getActiva() {
-        return activa;
+    public Integer getActivo() {
+        return activo;
     }
 
-    public void setActiva(Integer activa) {
-        this.activa = activa;
+    public void setActivo(Integer activo) {
+        this.activo = activo;
     }
 }
