@@ -13,6 +13,7 @@ public class WebConfig implements WebMvcConfigurer {
     @Value("${tienda.upload.dir:uploads}")
     private String uploadDir;
 
+
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
         String uploadLocation = "file:" + Paths.get(uploadDir).toAbsolutePath().normalize() + "/";

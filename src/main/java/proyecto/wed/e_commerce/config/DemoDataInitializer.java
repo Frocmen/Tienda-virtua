@@ -167,6 +167,7 @@ public class DemoDataInitializer implements ApplicationRunner {
         return categoriaRepository.save(categoria);
     }
 
+
     private Producto producto(Categoria categoria, String nombre, String descripcion, String marca,
                               String precio, String precioAnterior, int stock, int destacado) {
         Producto producto = new Producto();
